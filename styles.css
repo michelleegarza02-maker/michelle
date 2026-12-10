@@ -1,0 +1,568 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --fondo: #080d20;
+  --panel: #151f3e;
+  --rosa: #f17dbb;
+  --azul: #5b9cff;
+  --turquesa: #51e5dc;
+  --amarillo: #ffda78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 20%, #26336c 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #55275f 0, transparent 35%),
+    var(--fondo);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* =====================================
+   CONTENEDOR GENERAL
+   ===================================== */
+
+.contenedor {
+  width: 100%;
+  max-width: 650px;
+  padding: 35px;
+  border: 1px solid #ffffff20;
+  border-radius: 28px;
+  background: #111b35ef;
+  box-shadow: 0 20px 70px #0008;
+  animation: aparecer .8s ease both;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+h1 span {
+  color: var(--rosa);
+  text-shadow: 0 0 25px #f17dbb77;
+}
+
+.descripcion {
+  color: #c3cbe4;
+  line-height: 1.8;
+  margin: 20px auto;
+}
+
+.etiqueta {
+  color: var(--turquesa);
+  font-size: .75rem;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.personaje,
+.icono {
+  font-size: 95px;
+  margin: 10px auto;
+  animation: flotar 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #5b9cff88);
+}
+
+.portada {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+/* =====================================
+   BOTONES
+   ===================================== */
+
+.boton {
+  display: inline-block;
+  border: 0;
+  border-radius: 50px;
+  padding: 15px 30px;
+  margin: 15px 5px;
+  color: #10162c;
+  background: linear-gradient(100deg, var(--turquesa), var(--azul), var(--rosa));
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow .25s;
+}
+
+.boton:hover {
+  box-shadow: 0 10px 30px #51e5dc55;
+}
+
+.secundario {
+  background: linear-gradient(100deg, #ed78b5, #a77bff);
+  color: white;
+}
+
+.pequeno,
+.enlace {
+  display: block;
+  color: #aab5d3;
+  font-size: .85rem;
+  margin-top: 20px;
+}
+
+.enlace:hover {
+  color: var(--turquesa);
+}
+
+/* =====================================
+   PANELES Y PROGRESO
+   ===================================== */
+
+.panel {
+  background: linear-gradient(140deg, #202e55, #171c3c);
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 25px 0;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.progreso {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #cbd5f2;
+  font-size: .85rem;
+}
+
+.barra {
+  width: 100%;
+  height: 9px;
+  background: #ffffff18;
+  border-radius: 20px;
+  margin: 15px 0 25px;
+  overflow: hidden;
+}
+
+.barra div {
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--turquesa), var(--rosa));
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+/* =====================================
+   MODO DE DECISIONES
+   ===================================== */
+
+.opciones {
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.opcion {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #7184bb66;
+  border-radius: 15px;
+  background: #253254;
+  color: white;
+  font-family: inherit;
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background .25s, border-color .25s;
+}
+
+.opcion:hover {
+  border-color: var(--turquesa);
+  background: #30436d;
+}
+
+.opcion:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.mensaje {
+  min-height: 60px;
+  color: var(--amarillo);
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.gif-juego {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 240px;
+  object-fit: contain;
+  margin: 15px auto;
+  animation: none !important;
+}
+
+.resultado {
+  text-align: center;
+}
+
+.resultado h2 {
+  color: var(--turquesa);
+  font-size: 3rem;
+  margin: 0;
+}
+
+.celebracion {
+  animation: celebrar 1s ease-in-out infinite alternate;
+}
+
+/* =====================================
+   MODO HISTORIA
+   ===================================== */
+
+.historia-contenedor {
+  width: 100%;
+  max-width: 1400px;
+  padding: 35px;
+}
+
+.historia-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+}
+
+.historia-imagen {
+  width: 100%;
+  height: min(70vh, 620px);
+  min-height: 400px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #111b35;
+  border: 1px solid #ed78b566;
+  box-shadow: 0 10px 35px #0006;
+}
+
+.historia-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  cursor: zoom-in;
+  animation: none !important;
+  transform: none !important;
+}
+
+.historia-contenido {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.historia-contenido h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.historia-contenido .dialogo {
+  margin: 15px 0;
+}
+
+.historia-contenido .descripcion {
+  margin: 15px 0;
+}
+
+.historia-contenido .opciones {
+  margin-top: 15px;
+}
+
+.dialogo {
+  background: linear-gradient(140deg, #25345c, #38284f);
+  border: 1px solid #ed78b566;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 22px 0;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.dialogo h2 {
+  color: var(--turquesa);
+}
+
+.dialogo h3 {
+  color: var(--rosa);
+}
+
+.resultado-historia {
+  border-color: var(--turquesa);
+}
+
+/* Selección de historias */
+
+.tema-boton {
+  text-align: left;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #7184bb66;
+  background: linear-gradient(120deg, #25345c, #35274e);
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.tema-boton:hover {
+  border-color: var(--rosa);
+  box-shadow: 0 8px 25px #ed78b533;
+}
+
+.tema-boton strong {
+  display: block;
+  color: var(--turquesa);
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.tema-boton span {
+  color: #c3cbe4;
+  font-size: .85rem;
+}
+
+/* Ayuda y reflexiones */
+
+#storyAyuda {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #51e5dc12;
+  border: 1px solid #51e5dc66;
+}
+
+#storyAyuda h3 {
+  color: var(--turquesa);
+  margin-top: 0;
+}
+
+#storyAyuda ul {
+  padding-left: 22px;
+  line-height: 1.8;
+  color: #e0e7ff;
+}
+
+#storyReflexionBox {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #38284f;
+}
+
+#storyRegresar {
+  align-self: flex-start;
+}
+
+/* =====================================
+   VISOR DE IMAGEN COMPLETA
+   ===================================== */
+
+.visor-imagen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 8, 25, .94);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  z-index: 99999;
+}
+
+.visor-imagen.oculto {
+  display: none !important;
+}
+
+#imagenAmpliada {
+  max-width: 95%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.cerrar-visor {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #252545;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 100000;
+}
+
+/* =====================================
+   ANIMACIONES
+   ===================================== */
+
+.estrellas {
+  position: fixed;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  color: var(--amarillo);
+  font-size: 25px;
+  letter-spacing: 15px;
+  opacity: .65;
+  animation: brillar 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(4deg);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brillar {
+  from {
+    opacity: .25;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: .9;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes celebrar {
+  from {
+    transform: scale(1) rotate(-8deg);
+  }
+
+  to {
+    transform: scale(1.15) rotate(8deg);
+  }
+}
+
+/* =====================================
+   ADAPTACIÓN A CELULARES
+   ===================================== */
+
+@media (max-width: 800px) {
+  body {
+    padding: 12px;
+  }
+
+  .historia-contenedor {
+    padding: 23px 17px;
+  }
+
+  .historia-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .historia-imagen {
+    height: 300px;
+    min-height: 300px;
+  }
+
+  .historia-contenido {
+    text-align: center;
+  }
+
+  #storyRegresar {
+    align-self: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .contenedor {
+    padding: 23px 17px;
+  }
+
+  .personaje {
+    font-size: 75px;
+  }
+
+  .progreso {
+    font-size: .75rem;
+  }
+
+  .gif-juego {
+    max-width: 200px;
+    height: 200px;
+  }
+
+  .historia-imagen {
+    height: 260px;
+    min-height: 260px;
+  }
+}
+
+/* Ocultar elementos */
+
+.oculto {
+  display: none !important;
+}
+.gif-portada {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.boton-silencio {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: #172b55;
+    color: white;
+    border: 2px solid #65e6dc;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+    cursor: pointer;
+}

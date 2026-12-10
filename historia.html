@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo historia | Entre decisiones</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor historia-contenedor">
+    <p class="etiqueta">ENTRE DECISIONES</p>
+
+    <div id="storyTopics">
+      <div class="personaje">📖</div>
+      <h1>Modo <span>historia</span></h1>
+      <p class="descripcion">
+        Elige una historia. Tus decisiones cambiarán lo que sucede.
+      </p>
+
+      <div id="listaHistorias" class="opciones"></div>
+      <a class="enlace" href="index.html">Volver al inicio</a>
+    </div>
+
+    <div id="storyGame" class="oculto">
+      <div class="historia-layout">
+
+        <!-- IMAGEN DE LOS PERSONAJES -->
+        <div class="historia-imagen">
+          <img id="storyImagen" src="" alt="Escena de la historia">
+        </div>
+
+        <!-- DIÁLOGOS Y DECISIONES -->
+        <div class="historia-contenido">
+          <p class="etiqueta" id="storyTema"></p>
+          <h1 id="storyTitulo"></h1>
+
+          <div class="dialogo">
+            <p id="storyPersonaje"></p>
+            <p id="storyTexto"></p>
+          </div>
+
+          <p class="descripcion">¿Qué decisión tomarías?</p>
+
+          <div id="storyOpciones" class="opciones"></div>
+
+          <div id="storyResultado" class="oculto">
+            <div class="dialogo resultado-historia">
+              <h2 id="storyConsecuencia"></h2>
+              <p id="storyDesarrollo"></p>
+
+              <!-- EJEMPLOS CUANDO LA RESPUESTA ES INCORRECTA -->
+              <div id="storyAyuda" class="oculto">
+                <h3>💡 ¿Cómo podrías actuar?</h3>
+                <p>Algunas ideas que pueden ayudarte:</p>
+                <ul id="storyEjemplos"></ul>
+              </div>
+
+              <!-- REFLEXIÓN CUANDO LA RESPUESTA ES CORRECTA -->
+              <div id="storyReflexionBox" class="oculto">
+                <h3>💭 Reflexión</h3>
+                <p id="storyReflexion"></p>
+              </div>
+            </div>
+
+            <button id="storyReintentar" class="boton oculto">
+              ↩ VOLVER A INTENTAR
+            </button>
+
+            <button id="storyContinuar" class="boton oculto">
+              CONTINUAR →
+            </button>
+
+            <button id="storyVolver" class="boton oculto">
+              ELEGIR OTRA HISTORIA
+            </button>
+          </div>
+
+          <button id="storyRegresar" class="boton secundario">
+            ← VOLVER A LAS HISTORIAS
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- VISOR DE IMAGEN AMPLIADA -->
+  <div id="visorImagen" class="visor-imagen oculto">
+    <button
+      id="cerrarVisor"
+      class="cerrar-visor"
+      aria-label="Cerrar imagen"
+      type="button">
+      ×
+    </button>
+
+    <img id="imagenAmpliada" src="" alt="Imagen ampliada">
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- FUNCIONES PARA AMPLIAR LA IMAGEN -->
+  <script>
+    const storyImagen = document.getElementById("storyImagen");
+    const visorImagen = document.getElementById("visorImagen");
+    const imagenAmpliada = document.getElementById("imagenAmpliada");
+    const cerrarVisor = document.getElementById("cerrarVisor");
+
+    storyImagen.addEventListener("click", function () {
+      if (!storyImagen.src) return;
+
+      imagenAmpliada.src = storyImagen.src;
+      visorImagen.classList.remove("oculto");
+    });
+
+    cerrarVisor.addEventListener("click", function () {
+      visorImagen.classList.add("oculto");
+    });
+
+    visorImagen.addEventListener("click", function (evento) {
+      if (evento.target === visorImagen) {
+        visorImagen.classList.add("oculto");
+      }
+    });
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") {
+        visorImagen.classList.add("oculto");
+      }
+    });
+    </script>
+
+    <audio id="musicaFondo" src="sonidos/musica.mp3" loop autoplay></audio>
+
+    <button id="botonSilencio" class="boton-silencio">🔊</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

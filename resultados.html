@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor">
+    <div class="personaje celebracion">🏆</div>
+    <p class="etiqueta">¡MISIÓN COMPLETADA!</p>
+    <h1>Tus <span>resultados</span></h1>
+    <div class="panel resultado">
+      <h2 id="calificacion">0 / 5</h2>
+      <p>Decisiones reflexivas</p>
+      <div id="mensajeFinal"></div>
+    </div>
+    <p class="descripcion">Recuerda: cada decisión es una oportunidad para aprender.</p>
+    <a class="boton" href="juego.html" onclick="reiniciar()">VOLVER A JUGAR</a>
+    <a class="enlace" href="index.html">Volver al inicio</a>
+  </main>
+
+<audio id="musicaFondo" src="sonidos/musica.mp3" loop autoplay></audio>
+
+<button id="botonSilencio" class="boton-silencio">🔊</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
